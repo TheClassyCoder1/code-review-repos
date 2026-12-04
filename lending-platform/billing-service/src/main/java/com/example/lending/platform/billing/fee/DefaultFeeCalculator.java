@@ -15,8 +15,12 @@ public class DefaultFeeCalculator implements FeeCalculator {
     @Value("${platform.fee.rate}")
     private double rate;
 
+    @Value("${platform.fee.minimum:25}")
+    private double minimumFee;
+
     @Override
     public double calculateFee(double amount) {
-        return MoneyUtil.round(amount * rate);
+        // Every loan pays at least the minimum fee.
+        return MoneyUtil.round(Math.max(amount * rate, minimumFee));
     }
 }
