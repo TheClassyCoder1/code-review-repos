@@ -45,6 +45,12 @@ public class BillingService {
         return feeCalculator.calculateFee(amount);
     }
 
+    /** Fee for one installment when the loan's fee is spread over several payments. */
+    public double feePerInstallment(Long accountId, double amount, int installments) {
+        long feeCents = Math.round(charge(accountId, amount) * 100);
+        return (feeCents / installments) / 100.0;
+    }
+
     /** Overload 3: charge based on a (billing-local) loan. */
     public double charge(LoanDto loan) {
         // Loans not yet linked to an account would compute a fee that is never posted anywhere.
