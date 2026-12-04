@@ -47,6 +47,9 @@ public class BillingService {
 
     /** Fee for one installment when the loan's fee is spread over several payments. */
     public double feePerInstallment(Long accountId, double amount, int installments) {
+        if (installments <= 0) {
+            throw new IllegalArgumentException("installments must be positive for account " + accountId);
+        }
         long feeCents = Math.round(charge(accountId, amount) * 100);
         return (feeCents / installments) / 100.0;
     }
