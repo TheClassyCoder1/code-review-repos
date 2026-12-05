@@ -38,4 +38,8 @@ public class RiskService {
         }
         return assessor.assess(app);
     }
+
+    public RiskAssessmentDto reassess(LoanDto app) {
+        return assessor.assess(app);
+    }
 }
