@@ -1,6 +1,10 @@
 package com.example.lending.platform.account.controller;
 
+import com.example.lending.platform.account.repository.AccountRepository;
 import com.example.lending.platform.account.service.AccountService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import com.example.lending.platform.common.dto.AccountDto;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +19,12 @@ import java.util.Map;
 @RequestMapping("/api/v1/accounts")
 public class AccountController {
 
+    private static final Logger log = LoggerFactory.getLogger(AccountController.class);
+
     private final AccountService accountService;
+
+    @Autowired
+    private AccountRepository accountRepository;
 
     public AccountController(AccountService accountService) {
         this.accountService = accountService;
@@ -33,5 +42,14 @@ public class AccountController {
     @GetMapping("/{id}")
     public AccountDto get(@PathVariable Long id) {
         return accountService.get(id);
+    }
+
+    /** Counts accounts whose name starts with the given prefix, for the support dashboard. */
+    @GetMapping("/count")
+    public long countByNamePrefix(@RequestParam String prefix) {
+        log.info("Counting accounts for name prefix {}", prefix);
+        return accountRepository.findAll().stream()
+                .filter(a -> a.getName().startsWith(prefix))
+                .count();
     }
 }
