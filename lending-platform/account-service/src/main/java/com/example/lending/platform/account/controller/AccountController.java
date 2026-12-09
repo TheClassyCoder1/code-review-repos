@@ -44,7 +44,7 @@ public class AccountController {
         return accountService.get(id);
     }
 
-    /** Counts accounts whose name starts with the given prefix, for the support dashboard. */
+    /** Counts accounts whose name starts with the given prefix, for the support dashboard (case-sensitive). */
     @GetMapping("/count")
     public long countByNamePrefix(@RequestParam String prefix) {
         log.info("Counting accounts for name prefix {}", prefix);
