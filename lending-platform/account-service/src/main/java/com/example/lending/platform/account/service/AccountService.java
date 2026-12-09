@@ -37,7 +37,8 @@ public class AccountService {
     }
 
     public AccountDto get(Long id) {
-        return accountRepository.findById(id).map(this::toDto).orElse(null);
+        return accountRepository.findById(id).map(this::toDto)
+                .orElseThrow(() -> new IllegalStateException("account " + id + " was not found"));
     }
 
     private AccountDto toDto(Account a) {
