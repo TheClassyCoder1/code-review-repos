@@ -7,4 +7,8 @@ public final class UatCreditsProbe {
     public static int add(int a, int b) {
         return a + b;
     }
+
+    public static int twice(int a) {
+        return add(a, a);
+    }
 }
